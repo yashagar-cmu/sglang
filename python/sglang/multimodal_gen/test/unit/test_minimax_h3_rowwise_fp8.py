@@ -98,6 +98,7 @@ def _cutlass_gpu():
     """What Fp8LinearMethod sees on an SM89+ CUDA GPU, on the CPU."""
     with (
         patch.object(fp8_module, "cutlass_fp8_supported", return_value=True),
+        patch.object(fp8_module, "can_auto_enable_marlin_fp8", return_value=False),
         patch.object(fp8_module, "is_gfx1250_supported", return_value=False),
         patch.object(fp8_module, "per_token_group_quant_fp8", _per_row_quant),
     ):
