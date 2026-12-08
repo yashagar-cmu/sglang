@@ -314,7 +314,8 @@ def test_runtime_lora_takes_the_online_dynamic_path(online, tmp_path):
         assert type(a) is type(b)
         # FP8 bases are never merged into: --lora-path runs as dynamic LoRA.
         assert not a.can_merge_base_weight and not b.can_merge_base_weight
-        assert torch.equal(_bytes(a.cpu_weight), _bytes(b.cpu_weight))
+        assert a.weight.stride() == b.weight.stride()
+        assert torch.equal(_bytes(a.weight), _bytes(b.weight))
         rows, columns = second[prefix].weight.shape[1], second[prefix].weight.shape[0]
         b.set_lora_weights(
             torch.zeros(4, columns, dtype=torch.bfloat16),
